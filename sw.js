@@ -1,4 +1,4 @@
-const C='hotel-v12',F=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable.png'];
+const C='hotel-v13',F=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable.png'];
 const put=async(c,u)=>{const r=await fetch(u,{cache:'reload'});if(!r.ok)throw Error(u);await c.put(u,r.redirected?new Response(await r.blob(),{headers:r.headers}):r)};
 oninstall=e=>e.waitUntil(caches.open(C).then(async c=>{await put(c,'./');await Promise.all(F.slice(1).map(u=>put(c,u).catch(()=>{})));await skipWaiting()}));
 onactivate=e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim()));
